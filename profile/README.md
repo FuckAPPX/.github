@@ -16,12 +16,12 @@
 <AppName>-<版本>-<Build>-fuck-<fuck版号>.<扩展名>
 ```
 
-例：`ArcZip-1.3.0-515-fuck-1.3.0.dmg`（ArcZip 1.3.0，build 515，fuck 版号 `1.3.0`）。
+例：`ArcZip-1.3.0-515-fuck-0.0.1.dmg`（ArcZip 1.3.0，build 515，fuck 修改版本 `0.0.1`）。
 
 - `<AppName>`：上游应用名，大小写保持官方写法（ArcZip、LiteBar）。
 - `<版本>`：上游 `CFBundleShortVersionString`（如 `1.3.0`）。
 - `<Build>`：上游 `CFBundleVersion`（如 `515`）。
-- `fuck-<fuck版号>`：产物自身的三段式版号，首版与上游版本一致（v1.3.0 → `fuck-1.3.0`，v1.6.6 → `fuck-1.6.6`），不能从全 0 起；同一上游版本重发产物时递增（`1.3.0` → `1.3.1` → …）。`-static` 等旧名称不再使用。
+- `fuck-<fuck版号>`：**修改版本**，独立的三段式版本号，不与上游软件版本绑定；从 `0.0.1` 开始（不能全 0），每次重发产物递增（`0.0.1` → `0.0.2` → …）。`-static` 等旧名称不再使用。
 - 每次发版附 `SHA256SUMS`、`checksums.txt`（两者内容相同，列出全部附件）。
 - 原始安装包、备份、日志、密钥不入库、不挂 Release。
 
@@ -31,7 +31,7 @@
 2. 校验原版后应用静态修订补丁，重新签名。
 3. 打包二进制并计算 SHA256，更新仓库 `CHANGELOG.md`、`README.md`。
 4. 本地手动执行 `gh release create v<版本>` 上传附件并设为 latest。
-5. **软件版本不变时，Release 与 tag 不变，只更新产物**：不新建 Release、不改版本号；在原 Release 内删旧附件、上传新名附件（`gh release upload --clobber`），fuck 版号递增（首版 = 上游版本号，如 `1.3.0` → `1.3.1` → …），并同步更新 `SHA256SUMS`、`checksums.txt`（必要时同步 CHANGELOG / Release 正文）。
+5. **软件版本不变时，Release 与 tag 不变，只更新产物**：不新建 Release、不改版本号；在原 Release 内删旧附件、上传新名附件（`gh release upload --clobber`），fuck 修改版本递增（`0.0.1` → `0.0.2` → …），并同步更新 `SHA256SUMS`、`checksums.txt`（必要时同步 CHANGELOG / Release 正文）。
 6. **不使用 GitHub Actions 发版**：release 工作流已移除，tag 推送不触发任何发布流程；Actions 只用于 Pull Request 检查和手动触发，不在 push / tag 时自动消耗额度。
 7. Release 标题为 `v<版本>`，正文取自仓库 `CHANGELOG.md` 对应版本的段落。
 
