@@ -31,7 +31,7 @@
 2. 校验原版后应用静态修订补丁，重新签名。
 3. 打包二进制并计算 SHA256，更新仓库 `CHANGELOG.md`、`README.md`。
 4. 本地手动执行 `gh release create v<版本>` 上传附件并设为 latest。
-5. **软件版本不变时，Release 与 tag 不变，只更新产物**：不新建 Release、不改版本号；在原 Release 内删旧附件、上传新名附件（`gh release upload --clobber`），fuck 修改版本递增（`0.0.1` → `0.0.2` → …），并同步更新 `SHA256SUMS`、`checksums.txt`（必要时同步 CHANGELOG / Release 正文）。
+5. **软件版本不变时，Release 与 tag 不变，只增补产物**：不新建 Release、不改版本号；在原 Release 内**保留旧附件**（旧版本产物与 Release 长期共存，**不要删除**），追加新名附件（`gh release upload`，不带 `--clobber`），fuck 修改版本递增（`0.0.1` → `0.0.2` → …），并同步更新 `SHA256SUMS`、`checksums.txt`（两者列出该 Release 内**全部**附件，必要时同步 CHANGELOG / Release 正文）。
 6. **不使用 GitHub Actions 发版**：release 工作流已移除，tag 推送不触发任何发布流程；Actions 只用于 Pull Request 检查和手动触发，不在 push / tag 时自动消耗额度。
 7. Release 标题为 `v<版本>`，正文取自仓库 `CHANGELOG.md` 对应版本的段落。
 
